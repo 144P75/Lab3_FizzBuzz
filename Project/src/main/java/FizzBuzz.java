@@ -9,7 +9,7 @@ public class FizzBuzz {
     }
 
 
-    // Buzz
+    // ข้อ 2 (Buzz)
     public static String buzz(int n) {
         if (n % 5 == 0) {
             return "Buzz";

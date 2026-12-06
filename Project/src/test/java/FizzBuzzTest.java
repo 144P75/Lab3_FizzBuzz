@@ -1,6 +1,7 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
-
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 public class FizzBuzzTest {
 
     // ข้อ 1 (Fizz)
@@ -19,17 +20,15 @@ public class FizzBuzzTest {
     }
     
     // ข้อ 2 (Buzz)
-    @Test
-    void buzz_multiplesOfFiveReturnBuzz() {
-        assertEquals("Buzz", FizzBuzz.buzz(5));
-        assertEquals("Buzz", FizzBuzz.buzz(10));
-        assertEquals("Buzz", FizzBuzz.buzz(20));
-        assertEquals("Buzz", FizzBuzz.buzz(100));
+    @ParameterizedTest
+    @ValueSource(ints = {5, 10, 20, 25, 100})
+    void buzz_multiplesOfFiveReturnBuzz(int n) {
+        assertEquals("Buzz", FizzBuzz.buzz(n));
     }
 
-    @Test
-    void buzz_nonMultipleReturnsNumber() {
-        assertEquals("1", FizzBuzz.buzz(1));
-        assertEquals("7", FizzBuzz.buzz(7));
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 7, 11, 98})
+    void buzz_nonMultipleReturnsNumber(int n) {
+        assertEquals(String.valueOf(n), FizzBuzz.buzz(n));
     }
 }
