@@ -1,7 +1,9 @@
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+
 public class FizzBuzzTest {
 
     // ข้อ 1 (Fizz)
@@ -18,7 +20,7 @@ public class FizzBuzzTest {
         assertEquals("1", FizzBuzz.fizz(1));
         assertEquals("4", FizzBuzz.fizz(4));
     }
-    
+
     // ข้อ 2 (Buzz)
     @ParameterizedTest
     @ValueSource(ints = {5, 10, 20, 25, 100})
@@ -43,5 +45,38 @@ public class FizzBuzzTest {
     @ValueSource(ints = {1, 3, 5, 9, 10, 98})
     void fizzBuzz_nonMultipleOfBothReturnsNumber(int n) {
         assertEquals(String.valueOf(n), FizzBuzz.fizzBuzz(n));
+    }
+
+
+    // เพิ่ม: ทดสอบผลลัพธ์รวมตามเงื่อนไข FizzBuzz
+    @Test
+    void result_normalNumberReturnsNumber() {
+        assertEquals("1", FizzBuzz.result(1));
+        assertEquals("2", FizzBuzz.result(2));
+        assertEquals("4", FizzBuzz.result(4));
+    }
+
+    @Test
+    void result_multiplesOfThreeReturnFizz() {
+        assertEquals("Fizz", FizzBuzz.result(3));
+        assertEquals("Fizz", FizzBuzz.result(6));
+    }
+
+    @Test
+    void result_multiplesOfFiveReturnBuzz() {
+        assertEquals("Buzz", FizzBuzz.result(5));
+        assertEquals("Buzz", FizzBuzz.result(10));
+    }
+
+    @Test
+    void result_multiplesOfThreeAndFiveReturnFizzBuzz() {
+        assertEquals("FizzBuzz", FizzBuzz.result(15));
+        assertEquals("FizzBuzz", FizzBuzz.result(30));
+    }
+
+    @Test
+    void result_boundaryNumbersReturnCorrectResult() {
+        assertEquals("1", FizzBuzz.result(1));
+        assertEquals("Buzz", FizzBuzz.result(100));
     }
 }
