@@ -7,4 +7,10 @@ public class FizzBuzz {
         }
         return String.valueOf(n);
     }
+
+    
+    // Buzz
+    public static String buzz(int n) {
+        return String.valueOf(n);
+    }
 }
