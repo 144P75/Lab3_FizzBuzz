@@ -16,4 +16,13 @@ public class FizzBuzz {
         }
         return String.valueOf(n);
     }
+
+
+    // ข้อ 3 (FizzBuzz)
+    public static String fizzBuzz(int n) {
+        if (n % 15 == 0) {
+            return "FizzBuzz";
+        }
+        return String.valueOf(n);
+    }
 }
