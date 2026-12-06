@@ -31,4 +31,17 @@ public class FizzBuzzTest {
     void buzz_nonMultipleReturnsNumber(int n) {
         assertEquals(String.valueOf(n), FizzBuzz.buzz(n));
     }
+
+    // ข้อ 3 (FizzBuzz)
+    @ParameterizedTest
+    @ValueSource(ints = {15, 30, 45, 90})
+    void fizzBuzz_multiplesOfThreeAndFiveReturnFizzBuzz(int n) {
+        assertEquals("FizzBuzz", FizzBuzz.fizzBuzz(n));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 3, 5, 9, 10, 98})
+    void fizzBuzz_nonMultipleOfBothReturnsNumber(int n) {
+        assertEquals(String.valueOf(n), FizzBuzz.fizzBuzz(n));
+    }
 }
