@@ -8,9 +8,12 @@ public class FizzBuzz {
         return String.valueOf(n);
     }
 
-    
+
     // Buzz
     public static String buzz(int n) {
+        if (n % 5 == 0) {
+            return "Buzz";
+        }
         return String.valueOf(n);
     }
 }
